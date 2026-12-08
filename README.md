@@ -7,11 +7,17 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-# MAKL - Aplikasi Monitoring Produksi
+# MAKL — Aplikasi Monitoring Produksi
 
-Aplikasi monitoring target vs aktual produksi harian per lini & shift menggunakan laravel dan Tabler UI
+Aplikasi monitoring target vs aktual produksi harian per lini dan per shift untuk **PT Mega Andalan Kalasan** menggunakan Laravel dan Tabler UI.
 
-[Dashboard Png.png]
+[dashboard.png]
+
+## Fitur Utama
+- Master data: Lini Produksi, Mesin, Produk, dan Shift Kerja
+- Input Target Produksi & Hasil Produksi per Shift (termasuk jumlah *reject*)
+- Catatan Downtime Mesin
+- Dashboard Pencapaian Target (%) & Export Laporan ke Excel/PDF
 
 - [Simple, fast routing engine](https://laravel.com/docs/routing).
 - [Powerful dependency injection container](https://laravel.com/docs/container).
