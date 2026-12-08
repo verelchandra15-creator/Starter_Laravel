@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Machine;
+use App\Models\Product;
+use App\Models\ProductionLine;
+use App\Models\ProductionPlan;
+use App\Models\Shift;
+use Illuminate\Http\Request;
+
+class ProductionPlanController extends Controller
+{
+    public function index(Request $request)
+    {
+        $query = ProductionPlan::with(['productionLine', 'machine', 'product', 'shift', 'outputs']);
+        if ($request->filled('date')) {
+            $query->whereDate('plan_date', $request->date);
+        }
+        $plans = $query->latest('plan_date')->paginate(12);
+
+        $lines = ProductionLine::where('is_active', true)->get();
+        $machines = Machine::all();
+        $products = Product::all();
+        $shifts = Shift::all();
+
+        return view('production.plans', compact('plans', 'lines', 'machines', 'products', 'shifts'));
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'plan_date' => 'required|date',
+            'production_line_id' => 'required|exists:production_lines,id',
+            'machine_id' => 'nullable|exists:machines,id',
+            'product_id' => 'required|exists:products,id',
+            'shift_id' => 'required|exists:shifts,id',
+            'target_qty' => 'required|integer|min:1',
+            'notes' => 'nullable|string',
+        ]);
+        ProductionPlan::create($data);
+        return back()->with('success', 'Target produksi berhasil disimpan.');
+    }
+
+    public function destroy(ProductionPlan $productionPlan)
+    {
+        $productionPlan->delete();
+        return back()->with('success', 'Target produksi berhasil dihapus.');
+    }
+}
