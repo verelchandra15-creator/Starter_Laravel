@@ -45,6 +45,17 @@ class ProductionOutputController extends Controller
             'reject_qty' => 'required|integer|min:0',
             'operator_name' => 'nullable|string|max:100',
             'notes' => 'nullable|string',
+        ], [
+            'output_date.required' => 'Tanggal hasil produksi wajib diisi.',
+            'production_line_id.required' => 'Lini produksi wajib dipilih.',
+            'product_id.required' => 'Produk wajib dipilih.',
+            'shift_id.required' => 'Shift kerja wajib dipilih.',
+            'actual_qty.required' => 'Jumlah hasil aktual wajib diisi.',
+            'actual_qty.integer' => 'Hasil aktual harus berupa angka.',
+            'actual_qty.min' => 'Hasil aktual tidak boleh kurang dari 0.',
+            'reject_qty.required' => 'Jumlah reject wajib diisi.',
+            'reject_qty.integer' => 'Jumlah reject harus berupa angka.',
+            'reject_qty.min' => 'Jumlah reject tidak boleh kurang dari 0.',
         ]);
 
         ProductionOutput::create($data);

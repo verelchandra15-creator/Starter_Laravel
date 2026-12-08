@@ -38,6 +38,15 @@ class DowntimeController extends Controller
             'category' => 'required|in:Mekanik,Elektrik,Material,Setup/Changeover,Lainnya',
             'reason' => 'required|string|max:255',
             'notes' => 'nullable|string',
+        ], [
+            'downtime_date.required' => 'Tanggal downtime wajib diisi.',
+            'production_line_id.required' => 'Lini produksi wajib dipilih.',
+            'machine_id.required' => 'Mesin wajib dipilih.',
+            'shift_id.required' => 'Shift kerja wajib dipilih.',
+            'start_time.required' => 'Jam mulai downtime wajib diisi.',
+            'end_time.required' => 'Jam selesai downtime wajib diisi.',
+            'category.required' => 'Kategori downtime wajib dipilih.',
+            'reason.required' => 'Penyebab atau alasan downtime wajib diisi.',
         ]);
 
         $start = Carbon::parse($data['start_time']);

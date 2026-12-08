@@ -37,7 +37,7 @@
             <div class="card-header"><h3 class="card-title">Daftar Lini Produksi</h3></div>
             <div class="table-responsive">
                 <table class="table table-vcenter card-table">
-                    <thead><tr><th>Kode</th><th>Nama Lini</th><th>Status</th><th class="w-1"></th></tr></thead>
+                    <thead><tr><th>Kode</th><th>Nama Lini</th><th>Status</th><th class="w-1">Aksi</th></tr></thead>
                     <tbody>
                         @foreach($lines as $line)
                         <tr>
@@ -48,10 +48,15 @@
                             </td>
                             <td><span class="badge bg-{{ $line->is_active ? 'green' : 'secondary' }}-lt">{{ $line->is_active ? 'Aktif' : 'Nonaktif' }}</span></td>
                             <td>
-                                <form method="POST" action="{{ route('production-lines.destroy', $line) }}" onsubmit="return confirm('Hapus lini ini?')">
-                                    @csrf @method('DELETE')
-                                    <button class="btn btn-sm btn-ghost-danger"><i class="ti ti-trash icon"></i></button>
-                                </form>
+                                <div class="btn-list flex-nowrap">
+                                    <button type="button" class="btn btn-sm btn-ghost-primary" data-bs-toggle="modal" data-bs-target="#editLine-{{ $line->id }}">
+                                        <i class="ti ti-edit icon"></i>
+                                    </button>
+                                    <form method="POST" action="{{ route('production-lines.destroy', $line) }}" onsubmit="return confirm('Hapus lini ini?')">
+                                        @csrf @method('DELETE')
+                                        <button class="btn btn-sm btn-ghost-danger"><i class="ti ti-trash icon"></i></button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                         @endforeach
@@ -62,4 +67,40 @@
         </div>
     </div>
 </div>
+
+@foreach($lines as $line)
+<div class="modal modal-blur fade" id="editLine-{{ $line->id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" method="POST" action="{{ route('production-lines.update', $line) }}">
+            @csrf @method('PUT')
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Lini Produksi</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label required">Kode Lini</label>
+                    <input type="text" name="code" class="form-control" value="{{ $line->code }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label required">Nama Lini</label>
+                    <input type="text" name="name" class="form-control" value="{{ $line->name }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Keterangan</label>
+                    <textarea name="description" class="form-control" rows="2">{{ $line->description }}</textarea>
+                </div>
+                <label class="form-check">
+                    <input class="form-check-input" type="checkbox" name="is_active" @checked($line->is_active)>
+                    <span class="form-check-label">Status Aktif</span>
+                </label>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn me-auto" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+@endforeach
 @endsection
