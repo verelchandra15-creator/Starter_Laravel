@@ -37,6 +37,15 @@ class ProductionPlanController extends Controller
             'shift_id' => 'required|exists:shifts,id',
             'target_qty' => 'required|integer|min:1',
             'notes' => 'nullable|string',
+        ], [
+            'plan_date.required' => 'Tanggal target wajib diisi.',
+            'plan_date.date' => 'Format tanggal tidak valid.',
+            'production_line_id.required' => 'Lini produksi wajib dipilih.',
+            'product_id.required' => 'Produk wajib dipilih.',
+            'shift_id.required' => 'Shift kerja wajib dipilih.',
+            'target_qty.required' => 'Jumlah target produksi wajib diisi.',
+            'target_qty.integer' => 'Target produksi harus berupa angka bulat.',
+            'target_qty.min' => 'Target produksi minimal 1 unit.',
         ]);
         ProductionPlan::create($data);
         return back()->with('success', 'Target produksi berhasil disimpan.');
