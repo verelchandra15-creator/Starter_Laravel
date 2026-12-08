@@ -2,7 +2,7 @@
 
 Aplikasi berbasis **Laravel** dan **Tabler UI** untuk mencatat dan memantau hasil produksi harian (**target vs aktual**) per lini dan per shift di **PT Mega Andalan Kalasan (MAK)**.
 
-<img width="960" height="480" alt="Dasboard Png" src="https://github.com/user-attachments/assets/5319c7b5-f7f4-4b86-a2b9-69a9476a9f11" />
+<img width="960" height="512" alt="Dashboard" src="https://github.com/user-attachments/assets/16f82bd8-d3c9-4a79-8db3-dba301bb2b0b" />
 
 ## Fitur Utama
 - **CRUD Data Master:** Lini Produksi, Mesin, Produk, dan Shift Kerja
