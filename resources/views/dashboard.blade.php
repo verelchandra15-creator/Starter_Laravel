@@ -107,8 +107,8 @@
     <div class="card-header">
         <h3 class="card-title">Tabel Pencapaian Target (%) — {{ $date }}</h3>
         <div class="card-actions">
-            <a href="{{ route('reports.index') }}" class="btn btn-sm btn-outline-primary">
-                <i class="ti ti-download icon"></i> Export Laporan
+            <a href="{{ route('reports.index') }}" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center">
+                <i class="ti ti-download me-1"></i> Export Laporan
             </a>
         </div>
     </div>

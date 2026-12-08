@@ -54,11 +54,11 @@
                             <td>
                                 <div class="btn-list flex-nowrap">
                                     <button type="button" class="btn btn-sm btn-ghost-primary" data-bs-toggle="modal" data-bs-target="#editMachine-{{ $m->id }}">
-                                        <i class="ti ti-edit icon"></i>
+                                        <i class="ti ti-edit"></i>
                                     </button>
                                     <form method="POST" action="{{ route('machines.destroy', $m) }}" onsubmit="return confirm('Hapus mesin ini?')">
                                         @csrf @method('DELETE')
-                                        <button class="btn btn-sm btn-ghost-danger"><i class="ti ti-trash icon"></i></button>
+                                        <button class="btn btn-sm btn-ghost-danger"><i class="ti ti-trash"></i></button>
                                     </form>
                                 </div>
                             </td>

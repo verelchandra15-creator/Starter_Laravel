@@ -50,11 +50,11 @@
                             <td>
                                 <div class="btn-list flex-nowrap">
                                     <button type="button" class="btn btn-sm btn-ghost-primary" data-bs-toggle="modal" data-bs-target="#editLine-{{ $line->id }}">
-                                        <i class="ti ti-edit icon"></i>
+                                        <i class="ti ti-edit"></i>
                                     </button>
                                     <form method="POST" action="{{ route('production-lines.destroy', $line) }}" onsubmit="return confirm('Hapus lini ini?')">
                                         @csrf @method('DELETE')
-                                        <button class="btn btn-sm btn-ghost-danger"><i class="ti ti-trash icon"></i></button>
+                                        <button class="btn btn-sm btn-ghost-danger"><i class="ti ti-trash"></i></button>
                                     </form>
                                 </div>
                             </td>

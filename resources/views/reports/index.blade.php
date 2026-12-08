@@ -5,10 +5,10 @@
 
 @section('page_actions')
 <a href="{{ route('reports.excel', request()->query()) }}" class="btn btn-success">
-    <i class="ti ti-file-spreadsheet icon"></i> Export Excel
+    <i class="ti ti-file-spreadsheet me-1"></i> Export Excel
 </a>
 <a href="{{ route('reports.pdf', request()->query()) }}" class="btn btn-danger">
-    <i class="ti ti-file-type-pdf icon"></i> Export PDF
+    <i class="ti ti-file-type-pdf me-1"></i> Export PDF
 </a>
 @endsection
 

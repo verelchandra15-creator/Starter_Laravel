@@ -90,6 +90,18 @@
                             <span class="nav-link-title">Shift Kerja</span>
                         </a>
                     </li>
+                    <li class="nav-item mt-auto pt-3 border-top border-secondary border-opacity-25">
+                        <div class="px-3 py-1 text-secondary small text-truncate">
+                            <i class="ti ti-user me-1"></i> {{ auth()->user()->name ?? 'User' }}
+                        </div>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="nav-link text-danger w-100 text-start border-0 bg-transparent">
+                                <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-logout"></i></span>
+                                <span class="nav-link-title">Keluar</span>
+                            </button>
+                        </form>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -108,7 +120,7 @@
                         <div class="btn-list">
                             @yield('page_actions')
                             <a href="{{ route('production-outputs.index') }}" class="btn btn-primary d-none d-sm-inline-block">
-                                <i class="ti ti-plus icon"></i> Input Hasil Shift
+                                <i class="ti ti-plus me-1"></i> Input Hasil Shift
                             </a>
                         </div>
                     </div>
@@ -122,7 +134,7 @@
                 @if(session('success'))
                     <div class="alert alert-success alert-dismissible" role="alert">
                         <div class="d-flex">
-                            <div><i class="ti ti-check icon alert-icon"></i></div>
+                            <div><i class="ti ti-check alert-icon me-2"></i></div>
                             <div>{{ session('success') }}</div>
                         </div>
                         <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
@@ -131,7 +143,7 @@
                 @if($errors->any())
                     <div class="alert alert-danger alert-dismissible" role="alert">
                         <div class="d-flex">
-                            <div><i class="ti ti-alert-circle icon alert-icon"></i></div>
+                            <div><i class="ti ti-alert-circle alert-icon me-2"></i></div>
                             <div>
                                 <ul class="mb-0 ps-3">
                                     @foreach($errors->all() as $error)

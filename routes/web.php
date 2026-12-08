@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DowntimeController;
 use App\Http\Controllers\MachineController;
@@ -11,17 +12,28 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ShiftController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
+});
 
-Route::resource('production-lines', ProductionLineController::class)->only(['index', 'store', 'update', 'destroy']);
-Route::resource('machines', MachineController::class)->only(['index', 'store', 'update', 'destroy']);
-Route::resource('products', ProductController::class)->only(['index', 'store', 'update', 'destroy']);
-Route::resource('shifts', ShiftController::class)->only(['index', 'store', 'update', 'destroy']);
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::resource('production-plans', ProductionPlanController::class)->only(['index', 'store', 'destroy']);
-Route::resource('production-outputs', ProductionOutputController::class)->only(['index', 'store', 'destroy']);
-Route::resource('downtimes', DowntimeController::class)->only(['index', 'store', 'destroy']);
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
-Route::get('/reports/export-excel', [ReportController::class, 'exportExcel'])->name('reports.excel');
-Route::get('/reports/export-pdf', [ReportController::class, 'exportPdf'])->name('reports.pdf');
+    Route::resource('production-lines', ProductionLineController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('machines', MachineController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('products', ProductController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('shifts', ShiftController::class)->only(['index', 'store', 'update', 'destroy']);
+
+    Route::resource('production-plans', ProductionPlanController::class)->only(['index', 'store', 'destroy']);
+    Route::resource('production-outputs', ProductionOutputController::class)->only(['index', 'store', 'destroy']);
+    Route::resource('downtimes', DowntimeController::class)->only(['index', 'store', 'destroy']);
+
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports/export-excel', [ReportController::class, 'exportExcel'])->name('reports.excel');
+    Route::get('/reports/export-pdf', [ReportController::class, 'exportPdf'])->name('reports.pdf');
+});

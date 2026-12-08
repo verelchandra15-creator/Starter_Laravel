@@ -85,7 +85,7 @@
                             <td>
                                 <form method="POST" action="{{ route('downtimes.destroy', $dt) }}" onsubmit="return confirm('Hapus catatan?')">
                                     @csrf @method('DELETE')
-                                    <button class="btn btn-sm btn-ghost-danger"><i class="ti ti-trash icon"></i></button>
+                                    <button class="btn btn-sm btn-ghost-danger"><i class="ti ti-trash"></i></button>
                                 </form>
                             </td>
                         </tr>

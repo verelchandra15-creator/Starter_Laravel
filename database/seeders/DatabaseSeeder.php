@@ -9,12 +9,19 @@ use App\Models\ProductionLine;
 use App\Models\ProductionOutput;
 use App\Models\ProductionPlan;
 use App\Models\Shift;
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        User::firstOrCreate(
+            ['email' => 'admin@makl.co.id'],
+            ['name' => 'Admin Produksi MAKL', 'password' => Hash::make('password')]
+        );
+
         $lineA = ProductionLine::create(['code' => 'LINE-A', 'name' => 'Lini Fabrikasi & Las', 'description' => 'Proses pemotongan dan pengelasan rangka bed']);
         $lineB = ProductionLine::create(['code' => 'LINE-B', 'name' => 'Lini Perakitan Bed', 'description' => 'Perakitan akhir tempat tidur rumah sakit']);
         $lineC = ProductionLine::create(['code' => 'LINE-C', 'name' => 'Lini Plastik & Castor', 'description' => 'Blow molding dan perakitan roda medis']);
