@@ -20,6 +20,7 @@ return new class extends Migration {
             $table->string('operator_name', 100)->nullable();
             $table->text('notes')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

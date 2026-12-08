@@ -20,6 +20,7 @@ return new class extends Migration {
             $table->string('reason', 255);
             $table->text('notes')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

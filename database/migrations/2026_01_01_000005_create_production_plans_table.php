@@ -17,6 +17,7 @@ return new class extends Migration {
             $table->unsignedInteger('target_qty');
             $table->text('notes')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

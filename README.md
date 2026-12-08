@@ -1,74 +1,22 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
 # MAKL — Aplikasi Monitoring Produksi
 
-Aplikasi monitoring target vs aktual produksi harian per lini dan per shift untuk **PT Mega Andalan Kalasan** menggunakan Laravel dan Tabler UI.
+Aplikasi berbasis **Laravel** dan **Tabler UI** untuk mencatat dan memantau hasil produksi harian (**target vs aktual**) per lini dan per shift di **PT Mega Andalan Kalasan (MAK)**.
 
-[dashboard.png]
+<!-- Drag & drop screenshot dashboard Anda di sini -->
 
 ## Fitur Utama
-- Master data: Lini Produksi, Mesin, Produk, dan Shift Kerja
-- Input Target Produksi & Hasil Produksi per Shift (termasuk jumlah *reject*)
-- Catatan Downtime Mesin
-- Dashboard Pencapaian Target (%) & Export Laporan ke Excel/PDF
+- **CRUD Data Master:** Lini Produksi, Mesin, Produk, dan Shift Kerja
+- **Target & Hasil Produksi:** Input target harian dan realisasi hasil produksi per shift beserta jumlah produk *reject*
+- **Catatan Downtime Mesin:** Pencatatan kendala mesin, kategori, dan durasi berhenti (menit)
+- **Dashboard & Laporan:** Grafik perbandingan target vs aktual, tabel pencapaian target (%), serta export laporan ke **Excel (.xlsx)** dan **PDF**
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Struktur Tabel Inti
+`production_lines` · `machines` · `products` · `shifts` · `production_plans` · `production_outputs` · `downtimes`
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Cara Menjalankan Project
+```bash
+git clone [https://github.com/verelchandra15-creator/Starter_Laravel.git](https://github.com/verelchandra15-creator/Starter_Laravel.git) makl-monitoring
+cd makl-monitoring
+composer install
+cp .env.example .env
+php artisan key:generate

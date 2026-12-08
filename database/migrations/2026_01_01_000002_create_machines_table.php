@@ -15,6 +15,7 @@ return new class extends Migration {
             $table->enum('status', ['running', 'maintenance', 'idle'])->default('running');
             $table->text('description')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

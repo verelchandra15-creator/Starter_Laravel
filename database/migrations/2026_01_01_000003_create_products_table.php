@@ -15,6 +15,7 @@ return new class extends Migration {
             $table->string('unit', 20)->default('Unit');
             $table->text('description')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
