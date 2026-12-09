@@ -112,14 +112,14 @@
         <div class="page-header d-print-none">
             <div class="container-xl">
                 <div class="row g-2 align-items-center">
-                    <div class="col">
+                    <div class="col-12 col-md">
                         <div class="page-pretitle">@yield('page_pretitle', 'PT Mega Andalan Kalasan')</div>
                         <h2 class="page-title">@yield('page_title', 'Monitoring Produksi')</h2>
                     </div>
-                    <div class="col-auto ms-auto d-print-none">
-                        <div class="btn-list">
+                    <div class="col-12 col-md-auto ms-md-auto d-print-none">
+                        <div class="btn-list flex-wrap">
                             @yield('page_actions')
-                            <a href="{{ route('production-outputs.index') }}" class="btn btn-primary d-none d-sm-inline-block">
+                            <a href="{{ route('production-outputs.index') }}" class="btn btn-primary d-inline-flex align-items-center">
                                 <i class="ti ti-plus me-1"></i> Input Hasil Shift
                             </a>
                         </div>

@@ -67,7 +67,7 @@
             <div class="card-header"><h3 class="card-title">Riwayat Downtime Mesin</h3></div>
             <div class="table-responsive">
                 <table class="table table-vcenter card-table">
-                    <thead><tr><th>Tanggal</th><th>Mesin / Lini</th><th>Kategori</th><th>Alasan</th><th class="text-end">Durasi</th><th class="w-1"></th></tr></thead>
+                    <thead><tr><th>Tanggal</th><th>Mesin / Lini</th><th>Kategori</th><th>Alasan</th><th class="text-end">Durasi</th><th class="w-1">Aksi</th></tr></thead>
                     <tbody>
                         @foreach($downtimes as $dt)
                         <tr>
@@ -83,10 +83,15 @@
                             <td>{{ $dt->reason }}</td>
                             <td class="text-end num fw-bold text-orange">{{ $dt->duration_minutes }} mnt</td>
                             <td>
-                                <form method="POST" action="{{ route('downtimes.destroy', $dt) }}" onsubmit="return confirm('Hapus catatan?')">
-                                    @csrf @method('DELETE')
-                                    <button class="btn btn-sm btn-ghost-danger"><i class="ti ti-trash"></i></button>
-                                </form>
+                                <div class="btn-list flex-nowrap">
+                                    <button type="button" class="btn btn-sm btn-ghost-primary" data-bs-toggle="modal" data-bs-target="#editDowntime-{{ $dt->id }}">
+                                        <i class="ti ti-edit"></i>
+                                    </button>
+                                    <form method="POST" action="{{ route('downtimes.destroy', $dt) }}" onsubmit="return confirm('Hapus catatan?')">
+                                        @csrf @method('DELETE')
+                                        <button class="btn btn-sm btn-ghost-danger"><i class="ti ti-trash"></i></button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                         @endforeach
@@ -97,4 +102,68 @@
         </div>
     </div>
 </div>
+
+@foreach($downtimes as $dt)
+<div class="modal modal-blur fade" id="editDowntime-{{ $dt->id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" method="POST" action="{{ route('downtimes.update', $dt) }}">
+            @csrf @method('PUT')
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Catatan Downtime</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-2">
+                    <label class="form-label required">Tanggal</label>
+                    <input type="date" name="downtime_date" class="form-control" value="{{ $dt->downtime_date->format('Y-m-d') }}" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label required">Lini Produksi</label>
+                    <select name="production_line_id" class="form-select" required>
+                        @foreach($lines as $line)<option value="{{ $line->id }}" @selected($dt->production_line_id == $line->id)>{{ $line->name }}</option>@endforeach
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label required">Mesin</label>
+                    <select name="machine_id" class="form-select" required>
+                        @foreach($machines as $m)<option value="{{ $m->id }}" @selected($dt->machine_id == $m->id)>{{ $m->name }}</option>@endforeach
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label required">Shift</label>
+                    <select name="shift_id" class="form-select" required>
+                        @foreach($shifts as $s)<option value="{{ $s->id }}" @selected($dt->shift_id == $s->id)>{{ $s->name }}</option>@endforeach
+                    </select>
+                </div>
+                <div class="row g-2 mb-2">
+                    <div class="col">
+                        <label class="form-label required">Jam Mulai</label>
+                        <input type="time" name="start_time" class="form-control" value="{{ \Illuminate\Support\Str::substr($dt->start_time, 0, 5) }}" required>
+                    </div>
+                    <div class="col">
+                        <label class="form-label required">Jam Selesai</label>
+                        <input type="time" name="end_time" class="form-control" value="{{ \Illuminate\Support\Str::substr($dt->end_time, 0, 5) }}" required>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label required">Kategori</label>
+                    <select name="category" class="form-select" required>
+                        @foreach(['Mekanik', 'Elektrik', 'Material', 'Setup/Changeover', 'Lainnya'] as $cat)
+                            <option value="{{ $cat }}" @selected($dt->category === $cat)>{{ $cat }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label required">Penyebab / Alasan</label>
+                    <input type="text" name="reason" class="form-control" value="{{ $dt->reason }}" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn me-auto" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+@endforeach
 @endsection

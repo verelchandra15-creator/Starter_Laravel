@@ -12,21 +12,21 @@
 
 @section('content')
 <div class="row row-deck row-cards mb-3">
-    <div class="col-sm-6 col-lg-3">
+    <div class="col-6 col-lg-3">
         <div class="card">
             <div class="card-body">
                 <div class="subheader">Target Produksi</div>
-                <div class="h1 mb-2 num">{{ number_format($totalTarget) }} <span class="fs-4 text-secondary fw-normal">unit</span></div>
+                <div class="h2 h1-md mb-1 num">{{ number_format($totalTarget) }} <span class="fs-4 text-secondary fw-normal">unit</span></div>
                 <div class="text-secondary small">{{ $plans->count() }} rencana shift</div>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 col-lg-3">
+    <div class="col-6 col-lg-3">
         <div class="card">
             <div class="card-body">
                 <div class="subheader">Aktual & Pencapaian</div>
                 <div class="d-flex align-items-baseline gap-2 mb-2">
-                    <div class="h1 mb-0 num">{{ number_format($totalActual) }}</div>
+                    <div class="h2 h1-md mb-0 num">{{ number_format($totalActual) }}</div>
                     <span class="badge bg-{{ $achievementPercent >= 100 ? 'green' : ($achievementPercent >= 80 ? 'yellow' : 'red') }}-lt">
                         {{ $achievementPercent }}%
                     </span>
@@ -38,23 +38,23 @@
             </div>
         </div>
     </div>
-    <div class="col-sm-6 col-lg-3">
+    <div class="col-6 col-lg-3">
         <div class="card">
             <div class="card-body">
                 <div class="subheader">Produk Reject</div>
                 @php
                     $rejectRate = ($totalActual + $totalReject) > 0 ? round(($totalReject / ($totalActual + $totalReject)) * 100, 1) : 0;
                 @endphp
-                <div class="h1 mb-2 text-red num">{{ number_format($totalReject) }} <span class="fs-4 text-secondary fw-normal">unit</span></div>
+                <div class="h2 h1-md mb-1 text-red num">{{ number_format($totalReject) }} <span class="fs-4 text-secondary fw-normal">unit</span></div>
                 <div class="text-secondary small">Reject rate: <span class="num fw-semibold">{{ $rejectRate }}%</span></div>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 col-lg-3">
+    <div class="col-6 col-lg-3">
         <div class="card">
             <div class="card-body">
                 <div class="subheader">Downtime Mesin</div>
-                <div class="h1 mb-2 text-orange num">{{ number_format($totalDowntime) }} <span class="fs-4 text-secondary fw-normal">menit</span></div>
+                <div class="h2 h1-md mb-1 text-orange num">{{ number_format($totalDowntime) }} <span class="fs-4 text-secondary fw-normal">menit</span></div>
                 <div class="text-secondary small">{{ $recentDowntimes->count() }} catatan hari ini</div>
             </div>
         </div>

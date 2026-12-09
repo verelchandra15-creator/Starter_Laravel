@@ -29,9 +29,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('products', ProductController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('shifts', ShiftController::class)->only(['index', 'store', 'update', 'destroy']);
 
-    Route::resource('production-plans', ProductionPlanController::class)->only(['index', 'store', 'destroy']);
-    Route::resource('production-outputs', ProductionOutputController::class)->only(['index', 'store', 'destroy']);
-    Route::resource('downtimes', DowntimeController::class)->only(['index', 'store', 'destroy']);
+    Route::resource('production-plans', ProductionPlanController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('production-outputs', ProductionOutputController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('downtimes', DowntimeController::class)->only(['index', 'store', 'update', 'destroy']);
 
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('/reports/export-excel', [ReportController::class, 'exportExcel'])->name('reports.excel');
