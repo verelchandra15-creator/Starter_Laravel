@@ -1,3 +1,4 @@
+{{-- Layout utama Tabler UI: memuat sidebar menu, header halaman, notifikasi, dan tombol Keluar --}}
 <!doctype html>
 <html lang="id">
 <head>
@@ -88,6 +89,15 @@
                         <a class="nav-link" href="{{ route('shifts.index') }}">
                             <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-clock"></i></span>
                             <span class="nav-link-title">Shift Kerja</span>
+                        </a>
+                    </li>
+                    <li class="nav-item mt-3 px-3 text-uppercase text-secondary" style="font-size: 0.68rem; letter-spacing: 0.08em;">
+                        Pengaturan
+                    </li>
+                    <li class="nav-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                        <a class="nav-link" href="{{ route('users.index') }}">
+                            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-users"></i></span>
+                            <span class="nav-link-title">Manajemen User</span>
                         </a>
                     </li>
                     <li class="nav-item mt-auto pt-3 border-top border-secondary border-opacity-25">

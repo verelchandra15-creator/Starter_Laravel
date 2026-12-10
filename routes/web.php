@@ -1,5 +1,7 @@
 <?php
 
+// Daftar URL aplikasi: 'guest' untuk belum login, 'auth' wajib login terlebih dahulu
+
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DowntimeController;
@@ -10,6 +12,7 @@ use App\Http\Controllers\ProductionOutputController;
 use App\Http\Controllers\ProductionPlanController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ShiftController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -28,6 +31,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('machines', MachineController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('products', ProductController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('shifts', ShiftController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('users', UserController::class)->only(['index', 'store', 'update', 'destroy']);
 
     Route::resource('production-plans', ProductionPlanController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('production-outputs', ProductionOutputController::class)->only(['index', 'store', 'update', 'destroy']);
