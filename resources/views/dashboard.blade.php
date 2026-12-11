@@ -1,7 +1,8 @@
+{{-- Halaman Dashboard Tabler UI: Welcome Card, KPI Produksi, Grafik per Lini, Log Downtime, & Tabel Pencapaian (%) --}}
 @extends('layouts.app')
 @section('title', 'Dashboard — PT MAKL')
-@section('page_pretitle', 'Ringkasan Harian')
-@section('page_title', 'Dashboard Monitoring Produksi')
+@section('page_pretitle', 'OVERVIEW')
+@section('page_title', 'Dashboard')
 
 @section('page_actions')
 <form method="GET" class="d-flex gap-2">
@@ -12,32 +13,43 @@
 
 @section('content')
 <div class="row row-deck row-cards mb-3">
-    <div class="col-6 col-lg-3">
-        <div class="card">
-            <div class="card-body">
-                <div class="subheader">Target Produksi</div>
-                <div class="h2 h1-md mb-1 num">{{ number_format($totalTarget) }} <span class="fs-4 text-secondary fw-normal">unit</span></div>
-                <div class="text-secondary small">{{ $plans->count() }} rencana shift</div>
+    <!-- Welcome Back Hero Card (seperti preview Tabler) -->
+    <div class="col-lg-6">
+        <div class="card welcome-card">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                    <h2 class="mb-1">Selamat datang, {{ auth()->user()->name ?? 'Admin' }}</h2>
+                    <p class="text-secondary mb-3">
+                        Pantau target vs aktual produksi harian PT Mega Andalan Kalasan untuk tanggal
+                        <strong class="text-body num">{{ $date }}</strong>.
+                    </p>
+                </div>
+                <div class="row g-3 mt-1">
+                    <div class="col-6">
+                        <div class="subheader">Target Hari Ini</div>
+                        <div class="h2 mb-1 num">{{ number_format($totalTarget) }} <span class="fs-5 text-secondary fw-normal">unit</span></div>
+                        <div class="progress progress-sm">
+                            <div class="progress-bar bg-primary" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="subheader">Aktual & Pencapaian</div>
+                        <div class="h2 mb-1 num d-flex align-items-baseline gap-2">
+                            <span>{{ number_format($totalActual) }}</span>
+                            <span class="badge bg-{{ $achievementPercent >= 100 ? 'green' : ($achievementPercent >= 80 ? 'yellow' : 'red') }}-lt fs-6">
+                                {{ $achievementPercent }}%
+                            </span>
+                        </div>
+                        <div class="progress progress-sm">
+                            <div class="progress-bar bg-{{ $achievementPercent >= 100 ? 'green' : ($achievementPercent >= 80 ? 'yellow' : 'red') }}"
+                                 style="width: {{ min($achievementPercent, 100) }}%"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-    <div class="col-6 col-lg-3">
-        <div class="card">
-            <div class="card-body">
-                <div class="subheader">Aktual & Pencapaian</div>
-                <div class="d-flex align-items-baseline gap-2 mb-2">
-                    <div class="h2 h1-md mb-0 num">{{ number_format($totalActual) }}</div>
-                    <span class="badge bg-{{ $achievementPercent >= 100 ? 'green' : ($achievementPercent >= 80 ? 'yellow' : 'red') }}-lt">
-                        {{ $achievementPercent }}%
-                    </span>
-                </div>
-                <div class="progress progress-sm">
-                    <div class="progress-bar bg-{{ $achievementPercent >= 100 ? 'green' : ($achievementPercent >= 80 ? 'yellow' : 'red') }}"
-                         style="width: {{ min($achievementPercent, 100) }}%"></div>
-                </div>
-            </div>
-        </div>
-    </div>
+
     <div class="col-6 col-lg-3">
         <div class="card">
             <div class="card-body">
@@ -45,17 +57,18 @@
                 @php
                     $rejectRate = ($totalActual + $totalReject) > 0 ? round(($totalReject / ($totalActual + $totalReject)) * 100, 1) : 0;
                 @endphp
-                <div class="h2 h1-md mb-1 text-red num">{{ number_format($totalReject) }} <span class="fs-4 text-secondary fw-normal">unit</span></div>
+                <div class="h1 mb-2 text-red num">{{ number_format($totalReject) }} <span class="fs-4 text-secondary fw-normal">unit</span></div>
                 <div class="text-secondary small">Reject rate: <span class="num fw-semibold">{{ $rejectRate }}%</span></div>
             </div>
         </div>
     </div>
+
     <div class="col-6 col-lg-3">
         <div class="card">
             <div class="card-body">
                 <div class="subheader">Downtime Mesin</div>
-                <div class="h2 h1-md mb-1 text-orange num">{{ number_format($totalDowntime) }} <span class="fs-4 text-secondary fw-normal">menit</span></div>
-                <div class="text-secondary small">{{ $recentDowntimes->count() }} catatan hari ini</div>
+                <div class="h1 mb-2 text-orange num">{{ number_format($totalDowntime) }} <span class="fs-4 text-secondary fw-normal">menit</span></div>
+                <div class="text-secondary small">{{ $recentDowntimes->count() }} kejadian tercatat hari ini</div>
             </div>
         </div>
     </div>

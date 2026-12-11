@@ -1,4 +1,4 @@
-{{-- Layout utama Tabler UI: memuat sidebar menu, header halaman, notifikasi, dan tombol Keluar --}}
+{{-- Layout Horizontal Tabler UI (Top Header + Menu Bar Horizontal + Page Header) --}}
 <!doctype html>
 <html lang="id">
 <head>
@@ -15,107 +15,115 @@
         }
         body { font-feature-settings: "cv03", "cv04", "cv11"; }
         .num { font-variant-numeric: tabular-nums; }
+        .welcome-card {
+            background: linear-gradient(135deg, #ffffff 0%, #eef5fc 100%);
+        }
     </style>
 </head>
 <body>
 <div class="page">
-    <!-- Sidebar -->
-    <aside class="navbar navbar-vertical navbar-expand-lg" data-bs-theme="dark">
-        <div class="container-fluid">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-menu">
+    <!-- Top Header -->
+    <header class="navbar navbar-expand-md d-print-none">
+        <div class="container-xl">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <h1 class="navbar-brand navbar-brand-autodark">
+            <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
                 <a href="{{ route('dashboard') }}" class="text-decoration-none d-flex align-items-center gap-2">
-                    <span class="avatar avatar-sm bg-azure text-white fw-bold">M</span>
-                    <span>PT MAKL</span>
+                    <span class="avatar avatar-sm bg-primary text-white fw-bold">M</span>
+                    <span class="fw-bold">PT MAKL</span>
                 </a>
             </h1>
-            <div class="collapse navbar-collapse" id="sidebar-menu">
-                <ul class="navbar-nav pt-lg-3">
-                    <li class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                        <a class="nav-link" href="{{ route('dashboard') }}">
-                            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-home"></i></span>
-                            <span class="nav-link-title">Dashboard</span>
-                        </a>
-                    </li>
-                    <li class="nav-item {{ request()->routeIs('production-plans.*') ? 'active' : '' }}">
-                        <a class="nav-link" href="{{ route('production-plans.index') }}">
-                            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-target-arrow"></i></span>
-                            <span class="nav-link-title">Target Produksi</span>
-                        </a>
-                    </li>
-                    <li class="nav-item {{ request()->routeIs('production-outputs.*') ? 'active' : '' }}">
-                        <a class="nav-link" href="{{ route('production-outputs.index') }}">
-                            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-package"></i></span>
-                            <span class="nav-link-title">Hasil & Reject</span>
-                        </a>
-                    </li>
-                    <li class="nav-item {{ request()->routeIs('downtimes.*') ? 'active' : '' }}">
-                        <a class="nav-link" href="{{ route('downtimes.index') }}">
-                            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-tool"></i></span>
-                            <span class="nav-link-title">Downtime Mesin</span>
-                        </a>
-                    </li>
-                    <li class="nav-item {{ request()->routeIs('reports.*') ? 'active' : '' }}">
-                        <a class="nav-link" href="{{ route('reports.index') }}">
-                            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-file-analytics"></i></span>
-                            <span class="nav-link-title">Laporan & Export</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item mt-3 px-3 text-uppercase text-secondary" style="font-size: 0.68rem; letter-spacing: 0.08em;">
-                        Data Master
-                    </li>
-                    <li class="nav-item {{ request()->routeIs('production-lines.*') ? 'active' : '' }}">
-                        <a class="nav-link" href="{{ route('production-lines.index') }}">
-                            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-hierarchy-2"></i></span>
-                            <span class="nav-link-title">Lini Produksi</span>
-                        </a>
-                    </li>
-                    <li class="nav-item {{ request()->routeIs('machines.*') ? 'active' : '' }}">
-                        <a class="nav-link" href="{{ route('machines.index') }}">
-                            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-cpu"></i></span>
-                            <span class="nav-link-title">Mesin</span>
-                        </a>
-                    </li>
-                    <li class="nav-item {{ request()->routeIs('products.*') ? 'active' : '' }}">
-                        <a class="nav-link" href="{{ route('products.index') }}">
-                            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-bed"></i></span>
-                            <span class="nav-link-title">Produk</span>
-                        </a>
-                    </li>
-                    <li class="nav-item {{ request()->routeIs('shifts.*') ? 'active' : '' }}">
-                        <a class="nav-link" href="{{ route('shifts.index') }}">
-                            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-clock"></i></span>
-                            <span class="nav-link-title">Shift Kerja</span>
-                        </a>
-                    </li>
-                    <li class="nav-item mt-3 px-3 text-uppercase text-secondary" style="font-size: 0.68rem; letter-spacing: 0.08em;">
-                        Pengaturan
-                    </li>
-                    <li class="nav-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
-                        <a class="nav-link" href="{{ route('users.index') }}">
-                            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-users"></i></span>
-                            <span class="nav-link-title">Manajemen User</span>
-                        </a>
-                    </li>
-                    <li class="nav-item mt-auto pt-3 border-top border-secondary border-opacity-25">
-                        <div class="px-3 py-1 text-secondary small text-truncate">
-                            <i class="ti ti-user me-1"></i> {{ auth()->user()->name ?? 'User' }}
+            <div class="navbar-nav flex-row order-md-last">
+                <div class="nav-item d-none d-md-flex me-3">
+                    <a href="{{ route('reports.index') }}" class="btn btn-outline-secondary">
+                        <i class="ti ti-file-analytics me-1"></i> Laporan
+                    </a>
+                </div>
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="Open user menu">
+                        <span class="avatar avatar-sm bg-blue-lt fw-bold">{{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}</span>
+                        <div class="d-none d-xl-block ps-2">
+                            <div class="fw-medium">{{ auth()->user()->name ?? 'User' }}</div>
+                            <div class="mt-1 small text-secondary">{{ auth()->user()->email ?? '' }}</div>
                         </div>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                        <a href="{{ route('users.index') }}" class="dropdown-item">
+                            <i class="ti ti-users me-2"></i> Manajemen User
+                        </a>
+                        <div class="dropdown-divider"></div>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
-                            <button type="submit" class="nav-link text-danger w-100 text-start border-0 bg-transparent">
-                                <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-logout"></i></span>
-                                <span class="nav-link-title">Keluar</span>
+                            <button type="submit" class="dropdown-item text-danger">
+                                <i class="ti ti-logout me-2"></i> Keluar
                             </button>
                         </form>
-                    </li>
-                </ul>
+                    </div>
+                </div>
             </div>
         </div>
-    </aside>
+    </header>
+
+    <!-- Horizontal Navigation Bar -->
+    <header class="navbar-expand-md">
+        <div class="collapse navbar-collapse" id="navbar-menu">
+            <div class="navbar">
+                <div class="container-xl">
+                    <ul class="navbar-nav">
+                        <li class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('dashboard') }}">
+                                <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-home"></i></span>
+                                <span class="nav-link-title">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item {{ request()->routeIs('production-plans.*') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('production-plans.index') }}">
+                                <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-target-arrow"></i></span>
+                                <span class="nav-link-title">Target Produksi</span>
+                            </a>
+                        </li>
+                        <li class="nav-item {{ request()->routeIs('production-outputs.*') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('production-outputs.index') }}">
+                                <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-package"></i></span>
+                                <span class="nav-link-title">Hasil & Reject</span>
+                            </a>
+                        </li>
+                        <li class="nav-item {{ request()->routeIs('downtimes.*') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('downtimes.index') }}">
+                                <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-tool"></i></span>
+                                <span class="nav-link-title">Downtime Mesin</span>
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown {{ request()->routeIs('production-lines.*','machines.*','products.*','shifts.*') ? 'active' : '' }}">
+                            <a class="nav-link dropdown-toggle" href="#navbar-master" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
+                                <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-database"></i></span>
+                                <span class="nav-link-title">Data Master</span>
+                            </a>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item" href="{{ route('production-lines.index') }}">Lini Produksi</a>
+                                <a class="dropdown-item" href="{{ route('machines.index') }}">Mesin</a>
+                                <a class="dropdown-item" href="{{ route('products.index') }}">Produk</a>
+                                <a class="dropdown-item" href="{{ route('shifts.index') }}">Shift Kerja</a>
+                            </div>
+                        </li>
+                        <li class="nav-item {{ request()->routeIs('reports.*') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('reports.index') }}">
+                                <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-file-analytics"></i></span>
+                                <span class="nav-link-title">Laporan & Export</span>
+                            </a>
+                        </li>
+                        <li class="nav-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('users.index') }}">
+                                <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-users"></i></span>
+                                <span class="nav-link-title">Manajemen User</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
 
     <div class="page-wrapper">
         <!-- Page header -->
@@ -123,8 +131,8 @@
             <div class="container-xl">
                 <div class="row g-2 align-items-center">
                     <div class="col-12 col-md">
-                        <div class="page-pretitle">@yield('page_pretitle', 'PT Mega Andalan Kalasan')</div>
-                        <h2 class="page-title">@yield('page_title', 'Monitoring Produksi')</h2>
+                        <div class="page-pretitle">@yield('page_pretitle', 'OVERVIEW')</div>
+                        <h2 class="page-title">@yield('page_title', 'Dashboard')</h2>
                     </div>
                     <div class="col-12 col-md-auto ms-md-auto d-print-none">
                         <div class="btn-list flex-wrap">
@@ -184,7 +192,7 @@
         </footer>
     </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js" defer></script>
 @stack('scripts')
 </body>
 </html>
